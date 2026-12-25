@@ -75,7 +75,7 @@ Industrial_Machine_Monitor/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Eshaanjana-exp
 cd Industrial_Machine_Monitor
 ```
 
@@ -146,6 +146,7 @@ Hardware integration with ESP32 and physical sensors is a potential future exten
 - Predictive maintenance analytics.
 
 ## Author
+Eshaanjana S
 
 Electronics and Communication Engineering
 
