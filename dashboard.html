@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Industrial Machine Monitor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>INDUSTRIAL<br>MONITOR</h2>
+
+    <nav>
+        <a class="active" href="/">Dashboard</a>
+        <a href="#machines">Machines</a>
+        <a href="#charts">Analytics</a>
+        <a href="#faults">Fault Logs</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <span class="online-dot"></span>
+        System Online
+    </div>
+</div>
+
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <h1>Machine Monitoring</h1>
+            <p>Industrial Equipment Monitoring System</p>
+        </div>
+
+        <div class="header-status">
+            <span class="online-dot"></span>
+            LIVE MONITORING
+        </div>
+    </header>
+
+
+    <!-- KPI CARDS -->
+
+    <section class="cards">
+
+        <div class="card">
+            <p>Total Machines</p>
+            <h2 id="totalMachines">0</h2>
+            <span>Registered machines</span>
+        </div>
+
+        <div class="card">
+            <p>Operating Machines</p>
+            <h2 id="operatingMachines">0</h2>
+            <span>Machines reporting data</span>
+        </div>
+
+        <div class="card">
+            <p>Active Faults</p>
+            <h2 id="activeFaults">0</h2>
+            <span>Unresolved faults</span>
+        </div>
+
+        <div class="card">
+            <p>System Status</p>
+            <h2 id="systemStatus">--</h2>
+            <span>Monitoring status</span>
+        </div>
+
+    </section>
+
+
+    <!-- MACHINE DETAILS -->
+
+    <section id="machines" class="panel">
+
+        <h2>Machine Overview</h2>
+
+        <div class="machine-details">
+
+            <div>
+                <span>Machine ID</span>
+                <h3 id="machineId">--</h3>
+            </div>
+
+            <div>
+                <span>Temperature</span>
+                <h3 id="temperature">--</h3>
+            </div>
+
+            <div>
+                <span>Vibration</span>
+                <h3 id="vibration">--</h3>
+            </div>
+
+            <div>
+                <span>Motor Speed</span>
+                <h3 id="rpm">--</h3>
+            </div>
+
+            <div>
+                <span>Current</span>
+                <h3 id="current">--</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SENSOR CHARTS -->
+
+    <section id="charts" class="panel">
+
+        <h2>Real-Time Sensor Analytics</h2>
+
+        <div class="charts-grid">
+
+            <div class="chart-box">
+                <h3>Temperature (°C)</h3>
+                <canvas id="temperatureChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>Vibration (mm/s)</h3>
+                <canvas id="vibrationChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>Motor Speed (RPM)</h3>
+                <canvas id="rpmChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>Current (A)</h3>
+                <canvas id="currentChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAULT LOGS -->
+
+    <section id="faults" class="panel">
+
+        <h2>Fault Detection and Maintenance Logs</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Machine</th>
+                        <th>Fault Type</th>
+                        <th>Description</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="faultTable">
+
+                    <tr>
+                        <td colspan="6">Loading fault records...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Industrial Machine Monitoring System |
+        Automated Fault Detection
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
